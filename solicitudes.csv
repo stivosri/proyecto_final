@@ -1,0 +1,21 @@
+id_registro,actividad,area,categoria,prioridad,estado,dias_gestion,horas_dedicadas,requiere_seguimiento
+ADM001,Compra de resmas de papel,Ventas,Compras,Media,Finalizada,3,1.5,No
+ADM002,Reparación de silla de oficina,Contabilidad,Mantenimiento,Baja,Pendiente,6,0.5,Sí
+ADM003,Pago a proveedor de aseo,Gerencia,Pagos,Alta,En proceso,2,2.0,Sí
+ADM004,Reserva de sala para capacitación,Talento Humano,Logística interna,Media,Finalizada,1,0.5,No
+ADM005,Renovación de póliza de equipos,Operaciones,Trámites,Alta,Cancelada,4,3.0,No
+ADM006,Compra de tóner para impresora,Contabilidad,Compras,Alta,En proceso,5,1.0,Sí
+ADM007,Cambio de luminaria en bodega,Operaciones,Mantenimiento,Media,Pendiente,8,0.5,Sí
+ADM008,Certificado laboral para empleado,Talento Humano,Trámites,Baja,Finalizada,1,0.5,No
+ADM009,Pago de servicio de internet,Gerencia,Pagos,Alta,Finalizada,2,1.0,Sí
+ADM010,Envío de documentos a sede Bogotá,Ventas,Logística interna,Media,En proceso,3,1.5,No
+ADM011,Compra de sillas para sala de juntas,Gerencia,Compras,Baja,Pendiente,10,2.5,Sí
+ADM012,Mantenimiento de aire acondicionado,Ventas,Mantenimiento,Alta,Finalizada,4,3.0,No
+ADM013,Legalización de anticipo de viaje,Contabilidad,Trámites,Media,En proceso,6,2.0,Sí
+ADM014,Pago de factura de vigilancia,Operaciones,Pagos,Alta,Pendiente,3,1.0,Sí
+ADM015,Reserva de transporte para evento,Talento Humano,Logística interna,Media,Cancelada,2,1.0,No
+ADM016,Compra de botiquín de primeros auxilios,Operaciones,Compras,Media,Finalizada,4,1.5,No
+ADM017,Reparación de puerta de archivo,Contabilidad,Mantenimiento,Baja,En proceso,7,1.0,No
+ADM018,Actualización de RUT de la empresa,Gerencia,Trámites,Alta,Finalizada,5,2.5,No
+ADM019,Pago de caja menor,Ventas,Pagos,Media,Pendiente,2,0.5,Sí
+ADM020,Traslado de equipos a nueva oficina,Talento Humano,Logística interna,Alta,En proceso,9,4.0,Sí
