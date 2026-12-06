@@ -126,3 +126,64 @@ while opcion != "4":
             plt.show()
         else:
             print("No hay solicitudes para mostrar en el resumen.")
+
+    elif opcion == "2":
+        # RF-10: Consultar una solicitud por su código.
+        codigo_buscado = input("Escribe el código de la solicitud: ")
+        codigo_buscado = codigo_buscado.strip().upper()
+        encontrada = False
+
+        for solicitud in solicitudes:
+            if solicitud["id_registro"].upper() == codigo_buscado:
+                encontrada = True
+
+                if solicitud["requiere_seguimiento"]:
+                    seguimiento_texto = "Sí"
+                else:
+                    seguimiento_texto = "No"
+
+                print()
+                print("Detalle de la solicitud:")
+                print("Código:", solicitud["id_registro"])
+                print("Actividad:", solicitud["actividad"])
+                print("Área:", solicitud["area"])
+                print("Categoría:", solicitud["categoria"])
+                print("Prioridad:", solicitud["prioridad"])
+                print("Estado:", solicitud["estado"])
+                print("Días de gestión:", solicitud["dias_gestion"])
+                print("Horas dedicadas:", solicitud["horas_dedicadas"])
+                print("¿Requiere seguimiento?:", seguimiento_texto)
+
+        if not encontrada:
+            print("No se encontró una solicitud con el código:", codigo_buscado)
+
+    elif opcion == "3":
+        # ---------- RF-15: Solicitudes que requieren seguimiento ----------
+
+        print()
+        print("Solicitudes que requieren seguimiento:")
+        hay_seguimiento = False
+
+        for solicitud in solicitudes:
+            estado = solicitud["estado"]
+
+            if (
+                solicitud["requiere_seguimiento"]
+                and estado != "Finalizada"
+                and estado != "Cancelada"
+            ):
+                hay_seguimiento = True
+                print(
+                    solicitud["id_registro"], "|",
+                    solicitud["actividad"], "|",
+                    estado
+                )
+
+        if not hay_seguimiento:
+            print("No hay solicitudes que cumplan las condiciones de seguimiento.")
+
+    elif opcion == "4":
+        print("Programa finalizado.")
+
+    else:
+        print("Opción no válida. Escribe 1, 2, 3 o 4.")
