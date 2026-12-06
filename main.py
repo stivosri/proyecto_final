@@ -83,3 +83,46 @@ while opcion != "4":
                 cantidad = len(solicitudes_por_estado[estado])
                 porcentaje = (cantidad / total_solicitudes) * 100
                 print(f"{estado}: {cantidad} solicitudes ({porcentaje:.2f} %)")
+
+            # RF-08: Media y mediana de los días de gestión.
+            media_dias = statistics.mean(dias_gestion)
+            mediana_dias = statistics.median(dias_gestion)
+            print()
+            print(f"Media: {media_dias:.2f} días")
+            print(f"Mediana: {mediana_dias:.2f} días")
+
+            # RF-09: Categorías únicas, sin usar sorted().
+            print()
+            print("Categorías únicas:")
+            for categoria in categorias_unicas:
+                print("-", categoria)
+
+            # ---------- RF-13: Conclusiones ----------
+            pendientes = len(solicitudes_por_estado["Pendiente"])
+            en_proceso = len(solicitudes_por_estado["En proceso"])
+            solicitudes_abiertas = pendientes + en_proceso
+            porcentaje_abiertas = (solicitudes_abiertas / total_solicitudes) * 100
+            print()
+            print("Conclusiones:")
+            print(
+                f"1. {solicitudes_abiertas} de {total_solicitudes} solicitudes "
+                f"({porcentaje_abiertas:.2f} %) están pendientes o en proceso."
+            )
+            print(
+                f"2. Al menos la mitad de las solicitudes registra "
+                f"{mediana_dias:.2f} días de gestión o menos."
+            )
+
+            # ---------- RF-12: Gráfico de barras por estado ----------
+            cantidades_por_estado = []
+            for estado in estados_permitidos:
+                cantidad = len(solicitudes_por_estado[estado])
+                cantidades_por_estado.append(cantidad)
+            plt.figure()
+            plt.bar(estados_permitidos, cantidades_por_estado)
+            plt.title("Cantidad de solicitudes por estado")
+            plt.xlabel("Estado de la solicitud")
+            plt.ylabel("Cantidad de solicitudes")
+            plt.show()
+        else:
+            print("No hay solicitudes para mostrar en el resumen.")
